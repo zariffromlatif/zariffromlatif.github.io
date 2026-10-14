@@ -10,65 +10,6 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "deterministic-security-remediation-smt",
-    title:
-      "Deterministic Vulnerability Remediation: Why SMT Solvers Beat Pure LLM Patches",
-    summary:
-      "Language models generate code that looks convincing but frequently introduces subtle regressions or incomplete sanitization. Here is how coupling Concrete Syntax Tree (CST) surgery with Z3 SMT formal verification eliminates hallucinations in automated security patching.",
-    date: "August 2026",
-    readingTime: "6 min read",
-    tags: ["Formal Methods", "DevSecOps", "Z3 SMT", "Automated Program Repair"],
-    content: `
-## The Fragility of Probabilistic Code Generation
-
-Autonomous vulnerability remediation is often treated as a standard generative task: feed a static analysis report (SAST) and a code snippet into an LLM prompt, and request a corrected patch. 
-
-While modern models produce syntactically valid code in majority of cases, their probabilistic nature poses significant risks in production security:
-- **Semantic Over-correction**: The model removes or alters business logic outside the vulnerable slice.
-- **Incomplete Invariance**: Sanitization checks are placed on one path while alternate dataflow branches remain unconstrained.
-- **Hallucinated Helpers**: Introducing non-existent library utilities or assuming undefined variable states.
-
-\`\`\`python
-# Typical LLM pitfall: partial parameter sanitization
-def fetch_user_record(cursor, user_id, org_id):
-    # LLM safely parameterized user_id, but left org_id string-interpolated
-    query = f"SELECT * FROM accounts WHERE org_id = '{org_id}' AND user_id = %s"
-    cursor.execute(query, (user_id,))
-\`\`\`
-
-## The Neuro-Symbolic Alternative
-
-In building **Railo**, our thesis is that code transformations must be **symbolically verified** rather than merely sampled from a probability distribution. The architecture separates remediation into three deterministic phases:
-
-1. **AST / CST Surgery (LibCST)**: Exact syntax graph modifications that preserve comments, formatting, and surrounding token positions.
-2. **First-Order Logic Encoding**: Encoding the data-flow path from input sources to sensitive sinks (e.g., SQL execution, subprocess calls, filesystem reads) into logical constraints.
-3. **SMT Refutation (Microsoft Z3)**: Evaluating whether any input satisfying the precondition can trigger an unvalidated state at the sink. If SAT is returned, the patch is refuted before it ever touches git.
-
-\`\`\`python
-from z3 import String, And, Not, Solver, sat
-
-# Formal verification of path traversal sanitizer
-user_path = String('user_path')
-sanitized_path = String('sanitized_path')
-
-s = Solver()
-# Safety Invariant: resolved path cannot escape base_dir
-s.add(Not(sanitized_path.contains("..")))
-s.add(user_path == "../../etc/passwd")
-
-# Fast refutation check (<1ms)
-if s.check() == sat:
-    print("Verification Passed: Safety invariant holds for all symbolic inputs")
-\`\`\`
-
-## Upstream Evidence on Tier-1 Repositories
-
-Deploying this verification gate across over **350,000 GitHub stars** of open-source software (including repositories like *HTTPie*, *Dagster*, and *BentoML*) demonstrated that combining bounded SMT validation with deterministic AST transformations achieves **100% native test suite retention** with zero manual rollback requirements.
-
-As AI models continue to scale in generation capacity, the bottleneck is no longer code synthesis — it is **provable correctness**.
-    `,
-  },
-  {
     slug: "reverse-engineering-llm-attention-circuits",
     title:
       "Reverse-Engineering Attention Circuits: A Pragmatic Guide to Mechanistic Interpretability",

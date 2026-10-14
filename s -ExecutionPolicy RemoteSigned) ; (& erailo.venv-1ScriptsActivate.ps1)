@@ -1,0 +1,165 @@
+[1mdiff --git a/app/blog/page.tsx b/app/blog/page.tsx[m
+[1mindex 0c2ebdf..b23d3c9 100644[m
+[1m--- a/app/blog/page.tsx[m
+[1m+++ b/app/blog/page.tsx[m
+[36m@@ -7,7 +7,7 @@[m [mimport { Reveal } from "@/components/Reveal";[m
+ export const metadata: Metadata = {[m
+   title: "Writing & Thoughts",[m
+   description:[m
+[31m-    "Essays, research notes, and engineering write-ups on AI, formal methods, and software engineering.",[m
+[32m+[m[32m    "Essays, research notes, and engineering write-ups on AI, security, and software engineering.",[m
+ };[m
+ [m
+ export default function BlogIndexPage() {[m
+[36m@@ -43,7 +43,7 @@[m [mexport default function BlogIndexPage() {[m
+               Writing &amp; Research Notes[m
+             </h1>[m
+             <p className="mt-4 max-w-2xl text-pretty font-serif text-xl font-light text-ink-muted sm:text-2xl">[m
+[31m-              Essays on formal verification, mechanistic interpretability,[m
+[32m+[m[32m              Essays on mechanistic interpretability, AI security,[m
+               autonomous DevSecOps, and software reliability.[m
+             </p>[m
+           </div>[m
+[1mdiff --git a/app/layout.tsx b/app/layout.tsx[m
+[1mindex 8f9545a..5985b46 100644[m
+[1m--- a/app/layout.tsx[m
+[1m+++ b/app/layout.tsx[m
+[36m@@ -25,7 +25,7 @@[m [mexport const metadata: Metadata = {[m
+     ...roleNames,[m
+     "AI Researcher",[m
+     "Machine Learning",[m
+[31m-    "Formal Methods",[m
+[32m+[m[32m    "Application Security",[m
+     "DevSecOps",[m
+     "Portfolio",[m
+   ],[m
+[1mdiff --git a/content/blogs.ts b/content/blogs.ts[m
+[1mindex 5e05058..3e6da45 100644[m
+[1m--- a/content/blogs.ts[m
+[1m+++ b/content/blogs.ts[m
+[36m@@ -9,65 +9,6 @@[m [mexport type BlogPost = {[m
+ };[m
+ [m
+ export const blogPosts: BlogPost[] = [[m
+[31m-  {[m
+[31m-    slug: "deterministic-security-remediation-smt",[m
+[31m-    title:[m
+[31m-      "Deterministic Vulnerability Remediation: Why SMT Solvers Beat Pure LLM Patches",[m
+[31m-    summary:[m
+[31m-      "Language models generate code that looks convincing but frequently introduces subtle regressions or incomplete sanitization. Here is how coupling Concrete Syntax Tree (CST) surgery with Z3 SMT formal verification eliminates hallucinations in automated security patching.",[m
+[31m-    date: "August 2026",[m
+[31m-    readingTime: "6 min read",[m
+[31m-    tags: ["Formal Methods", "DevSecOps", "Z3 SMT", "Automated Program Repair"],[m
+[31m-    content: `[m
+[31m-## The Fragility of Probabilistic Code Generation[m
+[31m-[m
+[31m-Autonomous vulnerability remediation is often treated as a standard generative task: feed a static analysis report (SAST) and a code snippet into an LLM prompt, and request a corrected patch. [m
+[31m-[m
+[31m-While modern models produce syntactically valid code in majority of cases, their probabilistic nature poses significant risks in production security:[m
+[31m-- **Semantic Over-correction**: The model removes or alters business logic outside the vulnerable slice.[m
+[31m-- **Incomplete Invariance**: Sanitization checks are placed on one path while alternate dataflow branches remain unconstrained.[m
+[31m-- **Hallucinated Helpers**: Introducing non-existent library utilities or assuming undefined variable states.[m
+[31m-[m
+[31m-\`\`\`python[m
+[31m-# Typical LLM pitfall: partial parameter sanitization[m
+[31m-def fetch_user_record(cursor, user_id, org_id):[m
+[31m-    # LLM safely parameterized user_id, but left org_id string-interpolated[m
+[31m-    query = f"SELECT * FROM accounts WHERE org_id = '{org_id}' AND user_id = %s"[m
+[31m-    cursor.execute(query, (user_id,))[m
+[31m-\`\`\`[m
+[31m-[m
+[31m-## The Neuro-Symbolic Alternative[m
+[31m-[m
+[31m-In building **Railo**, our thesis is that code transformations must be **symbolically verified** rather than merely sampled from a probability distribution. The architecture separates remediation into three deterministic phases:[m
+[31m-[m
+[31m-1. **AST / CST Surgery (LibCST)**: Exact syntax graph modifications that preserve comments, formatting, and surrounding token positions.[m
+[31m-2. **First-Order Logic Encoding**: Encoding the data-flow path from input sources to sensitive sinks (e.g., SQL execution, subprocess calls, filesystem reads) into logical constraints.[m
+[31m-3. **SMT Refutation (Microsoft Z3)**: Evaluating whether any input satisfying the precondition can trigger an unvalidated state at the sink. If SAT is returned, the patch is refuted before it ever touches git.[m
+[31m-[m
+[31m-\`\`\`python[m
+[31m-from z3 import String, And, Not, Solver, sat[m
+[31m-[m
+[31m-# Formal verification of path traversal sanitizer[m
+[31m-user_path = String('user_path')[m
+[31m-sanitized_path = String('sanitized_path')[m
+[31m-[m
+[31m-s = Solver()[m
+[31m-# Safety Invariant: resolved path cannot escape base_dir[m
+[31m-s.add(Not(sanitized_path.contains("..")))[m
+[31m-s.add(user_path == "../../etc/passwd")[m
+[31m-[m
+[31m-# Fast refutation check (<1ms)[m
+[31m-if s.check() == sat:[m
+[31m-    print("Verification Passed: Safety invariant holds for all symbolic inputs")[m
+[31m-\`\`\`[m
+[31m-[m
+[31m-## Upstream Evidence on Tier-1 Repositories[m
+[31m-[m
+[31m-Deploying this verification gate across over **350,000 GitHub stars** of open-source software (including repositories like *HTTPie*, *Dagster*, and *BentoML*) demonstrated that combining bounded SMT validation with deterministic AST transformations achieves **100% native test suite retention** with zero manual rollback requirements.[m
+[31m-[m
+[31m-As AI models continue to scale in generation capacity, the bottleneck is no longer code synthesis — it is **provable correctness**.[m
+[31m-    `,[m
+[31m-  },[m
+   {[m
+     slug: "reverse-engineering-llm-attention-circuits",[m
+     title:[m
+[1mdiff --git a/content/profile.ts b/content/profile.ts[m
+[1mindex 1f197ef..a2f5d32 100644[m
+[1m--- a/content/profile.ts[m
+[1m+++ b/content/profile.ts[m
+[36m@@ -19,8 +19,8 @@[m [mexport const profile = {[m
+   tagline: "I build intelligent systems — from research to production.",[m
+   // 2-3 sentence editorial bio for the About section[m
+   bio: [[m
+[31m-    "I’m a software engineer and AI researcher working at the intersection of artificial intelligence, software engineering, cybersecurity, and formal methods. My research spans machine learning, language models, mechanistic interpretability, adversarially robust security, reinforcement learning, program analysis, automated program repair, and SMT-based verification. I’m particularly interested in building intelligent systems that are not only capable, but reliable, secure, explainable, and verifiable.",[m
+[31m-    "I’m the founder and technical builder of **Railo**, an autonomous DevSecOps system that explores how AI, AST-level program transformation, and formal verification can be combined to automate software security remediation safely. I enjoy taking difficult research problems from first principles and turning them into working systems, and my long-term goal is to advance trustworthy autonomous software by bridging the gap between what AI can generate and what we can rigorously verify.",[m
+[32m+[m[32m    "I’m a software engineer and AI researcher working at the intersection of artificial intelligence, software engineering, and cybersecurity. My research spans machine learning, language models, mechanistic interpretability, adversarially robust security, reinforcement learning, program analysis, and automated program repair. I’m particularly interested in building intelligent systems that are not only capable, but reliable, secure, and explainable.",[m
+[32m+[m[32m    "I’m the founder and technical builder of **Railo**, a GitHub App that fixes security findings in pull requests with deterministic AST-level rewrites, gated by independent checks, and of **LIFE-FORGE**, an open-source harness that red-teams LLM agents. I enjoy taking difficult problems from first principles and turning them into working systems, and I measure my tools against real code and publish the results, including the corrections.",[m
+   ],[m
+   location: "Dhaka, Bangladesh",[m
+   education: "BSc in Computer Science — BRAC University",[m
+[1mdiff --git a/content/projects.ts b/content/projects.ts[m
+[1mindex 453777d..1dad73d 100644[m
+[1m--- a/content/projects.ts[m
+[1m+++ b/content/projects.ts[m
+[36m@@ -22,13 +22,12 @@[m [mexport type Project = {[m
+ export const projects: Project[] = [[m
+   {[m
+     title: "Railo — Autonomous DevSecOps & Security Remediation",[m
+[31m-    category: "DevSecOps & Formal Methods",[m
+[32m+[m[32m    category: "DevSecOps & Program Analysis",[m
+     description:[m
+[31m-      "A deterministic vulnerability remediation compiler that detects backend security flaws, synthesizes code patches via CST surgery and Microsoft Z3 SMT verification, and opens fix PRs on GitHub without LLM hallucinations. Security fixes submitted upstream to HTTPie (38k★), Dagster (16k★), BentoML (8.9k★), DeepEval (18k★), and PennyLane — currently in review.",[m
+[32m+[m[32m      "A GitHub App that fixes security findings in pull requests with deterministic AST rewrites (no LLM writes the patch). Every fix is checked by a rescan, a structural check for the known-safe construct, and the project's own tests; only fixes that clear every check can auto-merge, and the rest go to human review. Opened upstream: security fixes in Dagster and BentoML (path traversal) and Plane (client-IP validation), plus bug fixes in HTTPie and DeepEval — all open for maintainer review, none merged yet.",[m
+     stack: [[m
+       "Python",[m
+       "LibCST",[m
+[31m-      "Microsoft Z3",[m
+       "Semgrep",[m
+       "TypeScript",[m
+       "FastMCP",[m
+[1mdiff --git a/content/skills.ts b/content/skills.ts[m
+[1mindex ece7e13..04c5006 100644[m
+[1m--- a/content/skills.ts[m
+[1m+++ b/content/skills.ts[m
+[36m@@ -19,11 +19,10 @@[m [mexport const skills: SkillGroup[] = [[m
+     ],[m
+   },[m
+   {[m
+[31m-    label: "Security & Formal Methods",[m
+[32m+[m[32m    label: "Security & Program Analysis",[m
+     items: [[m
+       "Automated Program Repair (APR)",[m
+       "AST Analysis & Rewriting",[m
+[31m-      "SMT Verification (Z3)",[m
+       "Static Analysis & SAST",[m
+       "Autonomous DevSecOps",[m
+       "Vulnerability Remediation",[m
+[36m@@ -60,7 +59,6 @@[m [mexport const skills: SkillGroup[] = [[m
+ export const researchInterests: string[] = [[m
+   "Mechanistic Interpretability",[m
+   "Adversarial Robustness & AI Safety",[m
+[31m-  "Formal Verification & SMT Solvers",[m
+   "Automated Program Repair (APR)",[m
+   "AST Program Synthesis & Transformation",[m
+   "Neurosymbolic AI Systems",[m

@@ -7,7 +7,7 @@ import { Reveal } from "@/components/Reveal";
 export const metadata: Metadata = {
   title: "Writing & Thoughts",
   description:
-    "Essays, research notes, and engineering write-ups on AI, formal methods, and software engineering.",
+    "Essays, research notes, and engineering write-ups on AI, security, and software engineering.",
 };
 
 export default function BlogIndexPage() {
@@ -43,7 +43,7 @@ export default function BlogIndexPage() {
               Writing &amp; Research Notes
             </h1>
             <p className="mt-4 max-w-2xl text-pretty font-serif text-xl font-light text-ink-muted sm:text-2xl">
-              Essays on formal verification, mechanistic interpretability,
+              Essays on mechanistic interpretability, AI security,
               autonomous DevSecOps, and software reliability.
             </p>
           </div>

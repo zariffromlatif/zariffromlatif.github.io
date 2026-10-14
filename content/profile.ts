@@ -19,8 +19,8 @@ export const profile = {
   tagline: "I build intelligent systems — from research to production.",
   // 2-3 sentence editorial bio for the About section
   bio: [
-    "I’m a software engineer and AI researcher working at the intersection of artificial intelligence, software engineering, cybersecurity, and formal methods. My research spans machine learning, language models, mechanistic interpretability, adversarially robust security, reinforcement learning, program analysis, automated program repair, and SMT-based verification. I’m particularly interested in building intelligent systems that are not only capable, but reliable, secure, explainable, and verifiable.",
-    "I’m the founder and technical builder of **Railo**, an autonomous DevSecOps system that explores how AI, AST-level program transformation, and formal verification can be combined to automate software security remediation safely. I enjoy taking difficult research problems from first principles and turning them into working systems, and my long-term goal is to advance trustworthy autonomous software by bridging the gap between what AI can generate and what we can rigorously verify.",
+    "I’m a software engineer and AI researcher working at the intersection of artificial intelligence, software engineering, and cybersecurity. My research spans machine learning, language models, mechanistic interpretability, adversarially robust security, reinforcement learning, program analysis, and automated program repair. I’m particularly interested in building intelligent systems that are not only capable, but reliable, secure, and explainable.",
+    "I’m the founder and technical builder of **Railo**, a GitHub App that fixes security findings in pull requests with deterministic AST-level rewrites, gated by independent checks, and of **LIFE-FORGE**, an open-source harness that red-teams LLM agents. I enjoy taking difficult problems from first principles and turning them into working systems, and I measure my tools against real code and publish the results, including the corrections.",
   ],
   location: "Dhaka, Bangladesh",
   education: "BSc in Computer Science — BRAC University",

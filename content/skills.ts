@@ -19,11 +19,10 @@ export const skills: SkillGroup[] = [
     ],
   },
   {
-    label: "Security & Formal Methods",
+    label: "Security & Program Analysis",
     items: [
       "Automated Program Repair (APR)",
       "AST Analysis & Rewriting",
-      "SMT Verification (Z3)",
       "Static Analysis & SAST",
       "Autonomous DevSecOps",
       "Vulnerability Remediation",
@@ -60,7 +59,6 @@ export const skills: SkillGroup[] = [
 export const researchInterests: string[] = [
   "Mechanistic Interpretability",
   "Adversarial Robustness & AI Safety",
-  "Formal Verification & SMT Solvers",
   "Automated Program Repair (APR)",
   "AST Program Synthesis & Transformation",
   "Neurosymbolic AI Systems",

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     ...roleNames,
     "AI Researcher",
     "Machine Learning",
-    "Formal Methods",
+    "Application Security",
     "DevSecOps",
     "Portfolio",
   ],

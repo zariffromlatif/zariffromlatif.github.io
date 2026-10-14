@@ -22,13 +22,12 @@ export type Project = {
 export const projects: Project[] = [
   {
     title: "Railo — Autonomous DevSecOps & Security Remediation",
-    category: "DevSecOps & Formal Methods",
+    category: "DevSecOps & Program Analysis",
     description:
-      "A deterministic vulnerability remediation compiler that detects backend security flaws, synthesizes code patches via CST surgery and Microsoft Z3 SMT verification, and opens fix PRs on GitHub without LLM hallucinations. Security fixes submitted upstream to HTTPie (38k★), Dagster (16k★), BentoML (8.9k★), DeepEval (18k★), and PennyLane — currently in review.",
+      "A GitHub App that fixes security findings in pull requests with deterministic AST rewrites (no LLM writes the patch). Every fix is checked by a rescan, a structural check for the known-safe construct, and the project's own tests; only fixes that clear every check can auto-merge, and the rest go to human review. Opened upstream: security fixes in Dagster and BentoML (path traversal) and Plane (client-IP validation), plus bug fixes in HTTPie and DeepEval — all open for maintainer review, none merged yet.",
     stack: [
       "Python",
       "LibCST",
-      "Microsoft Z3",
       "Semgrep",
       "TypeScript",
       "FastMCP",
