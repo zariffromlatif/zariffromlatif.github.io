@@ -74,10 +74,12 @@ function PubEntry({ pub, n }: { pub: Publication; n: number }) {
           <p className="mt-1.5 text-sm">
             <Authors authors={pub.authors} />
           </p>
-          <p className="mt-1 text-sm">
-            <span className="italic text-ink-muted">{pub.venue}</span>
-            <PubLinks links={pub.links} />
-          </p>
+          {(pub.venue || Object.values(pub.links).some(Boolean)) && (
+            <p className="mt-1 text-sm">
+              <span className="italic text-ink-muted">{pub.venue}</span>
+              <PubLinks links={pub.links} />
+            </p>
+          )}
           {pub.award && (
             <p className="mt-2 font-mono text-xs text-accent">★ {pub.award}</p>
           )}

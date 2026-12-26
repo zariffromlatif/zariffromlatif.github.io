@@ -7,7 +7,8 @@
 export type Publication = {
   authors: string[];
   title: string;
-  // Venue, e.g. "NeurIPS 2025", "Proceedings of ...", "arXiv preprint"
+  // Venue, e.g. "NeurIPS 2025", "Proceedings of ...", "arXiv preprint".
+  // Leave it empty ("") until the paper has been submitted there.
   venue: string;
   year: string;
   links: {
@@ -59,18 +60,17 @@ export const publications: Publication[] = [
     authors: ["Md. Zarif Latif"],
     title:
       "Prescriptive Graph Bandits: Safe Causal Policy Learning via Counterfactual Graph Neural Networks and Distributional Offline Reinforcement Learning",
-    venue: "Knowledge-Based Systems (Elsevier, JCR Q1)",
+    venue: "",
     year: "2026",
     links: { paper: "", arxiv: "", code: "" },
-    note: "Working Paper · Target: KBS (Q1)",
+    note: "Working Paper",
     selected: true,
   },
   {
     authors: ["Md. Zarif Latif", "Tasneem Tuhfa"],
     title:
       "Lightweight Explainable Static Malware Detection with Temporal Generalization and Adversarial Robustness",
-    venue:
-      "Journal of Information Security and Applications (Elsevier JISA)",
+    venue: "",
     year: "2026",
     links: { paper: "", arxiv: "", code: "" },
     note: "Working Paper · Ready for Submission",
@@ -80,11 +80,10 @@ export const publications: Publication[] = [
     authors: ["Md. Zarif Latif"],
     title:
       "The Tokenization Ceiling: Why Induction Heads Fail for Bengali Despite Being Language-Agnostic at the Token Level",
-    venue:
-      "Transactions of the Association for Computational Linguistics (TACL)",
+    venue: "",
     year: "2026",
     links: { paper: "", arxiv: "", code: "" },
-    note: "Working Paper · In Preparation for TACL",
+    note: "Working Paper · In Preparation",
     selected: true,
   },
 ];
