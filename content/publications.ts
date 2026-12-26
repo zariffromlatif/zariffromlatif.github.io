@@ -49,11 +49,10 @@ export const publications: Publication[] = [
     authors: ["Md. Zarif Latif", "Kazi Tasfin Mahmud"],
     title:
       "VeriPatch: A Verification-Gated Neuro-Symbolic Framework for Secure Program Repair",
-    venue: "ACM Transactions on Software Engineering and Methodology (TOSEM)",
+    venue: "",
     year: "2026",
     links: { paper: "", arxiv: "", code: "" },
-    note: "Under Review · ACM TOSEM (CORE A*)",
-    award: "ACM Artifact Badges Candidate",
+    note: "Working Paper",
     selected: true,
   },
   {
