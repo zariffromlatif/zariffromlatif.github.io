@@ -27,6 +27,24 @@ export const selfAuthor = "Md. Zarif Latif";
 
 export const publications: Publication[] = [
   {
+    authors: [
+      "Kazi Tasfin Mahmud",
+      "Md. Zarif Latif",
+      "Sidratul Muntaha",
+      "Puja Banik",
+      "Azwad Aziz",
+      "Amitabha Chakrabarty",
+    ],
+    title:
+      "Graph-Enhanced Causal Reinforcement Learning for Proactive Customer Retention: A Comparative Benchmark",
+    venue:
+      "2nd International Conference on Advances in Computing, Communication, Electrical, and Smart Systems (iCACCESS 2026), Dhaka",
+    year: "2026",
+    links: { paper: "", arxiv: "", code: "" },
+    note: "Conference Paper",
+    selected: true,
+  },
+  {
     authors: ["Md. Zarif Latif", "Kazi Tasfin Mahmud"],
     title:
       "VeriPatch: A Verification-Gated Neuro-Symbolic Framework for Secure Program Repair",
