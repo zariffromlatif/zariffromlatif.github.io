@@ -45,7 +45,7 @@ export const skills: SkillGroup[] = [
     label: "Systems & Infrastructure",
     items: [
       "Distributed Systems",
-      "Docker & Kubernetes",
+      "Docker",
       "Next.js / React & Tailwind",
       "FastAPI & Microservices",
       "PostgreSQL & Redis",
